@@ -4,6 +4,16 @@ dotFiles and Config Backups of linux
 inspired from 
 https://atlassian.com/git/tutorials/dotfiles
 
+## Niri user configuration
+
+The DMS-generated Niri configuration stays in `~/.config/niri/config.kdl`.
+The persistent overrides in `.config/niri/custom.kdl` are included by that
+file and tracked here. The Firefox and Alacritty focus helpers are tracked in
+`.local/bin/` and are called by the custom Niri key bindings.
+
+When checking out this repository on a new machine, place the tracked files at
+the same paths under `$HOME`. Niri binds use `Mod` for the Super key.
+
 
 ## prepare git repo
 ------------------------------------

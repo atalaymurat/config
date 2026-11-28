@@ -1,15 +1,28 @@
-# Ignore everything
+# Ignore everything by default
 *
 
-
-
-# Not these files
+# Tracked dotfiles
 !.gitignore
 !.README.md
 !.zshrc
 !.bashrc
 !.Xresources
 !.vimrc
-!.config/alacritty
-!.config/awesome
 
+# Existing application configuration
+!.config/
+.config/*
+!.config/alacritty/
+!.config/alacritty/**
+!.config/awesome/
+!.config/awesome/**
+!.config/niri/
+!.config/niri/custom.kdl
+
+# Niri helper commands
+!.local/
+.local/*
+!.local/bin/
+.local/bin/*
+!.local/bin/niri-focus-firefox
+!.local/bin/niri-focus-terminal

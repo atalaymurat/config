@@ -1,0 +1,22 @@
+#!/usr/bin/env python3
+import json
+import subprocess
+
+
+def run(*args):
+    return subprocess.run(args, check=True, capture_output=True, text=True).stdout
+
+
+try:
+    windows = json.loads(run("niri", "msg", "-j", "windows"))
+    firefox = next(
+        (window for window in windows
+         if "firefox" in str(window.get("app_id", "")).lower()),
+        None,
+    )
+    if firefox is not None:
+        run("niri", "msg", "action", "focus-window", "--id", str(firefox["id"]))
+    else:
+        subprocess.Popen(["firefox"])
+except (OSError, subprocess.CalledProcessError, json.JSONDecodeError, KeyError, TypeError):
+    subprocess.Popen(["firefox"])
