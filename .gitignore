@@ -16,6 +16,8 @@
 !.config/alacritty/**
 !.config/awesome/
 !.config/awesome/**
+!.config/gtk-3.0/
+!.config/gtk-3.0/bookmarks
 !.config/niri/
 !.config/niri/custom.kdl
 !.config/yazi/
