@@ -21,12 +21,12 @@ Plug 'scrooloose/nerdtree'
 Plug 'unkiwii/vim-nerdtree-sync'
 Plug 'romainl/vim-cool' "disables search highlighting
 Plug 'tomasiser/vim-code-dark' "VS CODE THEME COLORS
-Plug 'prettier/vim-prettier'
+Plug 'prettier/vim-prettier', { 'do': 'npm install --omit=dev' }
 Plug 'neoclide/coc.nvim', {'branch': 'release'}
+Plug 'godlygeek/tabular'
+Plug 'preservim/vim-markdown'
 Plug 'mattn/emmet-vim'
 Plug 'ryanoasis/vim-devicons'
-Plug 'rhysd/open-pdf.vim' "Convert PDF to Text
-Plug 'makerj/vim-pdf' "view PDF files
 Plug 'ap/vim-css-color' "css colors for vim
 
 
@@ -46,6 +46,28 @@ set autoread "Autoload file changes.
 syntax on " Enable syntax highlighting
 set autoindent " Auto-indent new lines
 filetype plugin indent on
+let g:vim_markdown_folding_disabled = 1
+let g:vim_markdown_conceal = 1
+autocmd FileType markdown setlocal conceallevel=2 concealcursor=nc
+
+function! s:MarkdownPreview() abort
+  if !executable('glow')
+    echoerr 'Glow is not installed. Run: sudo apt install glow'
+    return
+  endif
+  if empty(expand('%:p'))
+    echoerr 'Save the Markdown file before previewing it.'
+    return
+  endif
+  if &modified || !filereadable(expand('%:p'))
+    write
+  endif
+  let l:markdown_file = expand('%:p')
+  botright 15new
+  call term_start(['glow', '--tui', l:markdown_file], {'curwin': 1, 'term_name': 'Markdown Preview'})
+endfunction
+command! MarkdownPreview call <SID>MarkdownPreview()
+
 let g:jsx_ext_required = 1 "auto indent correction for jsx files
 set splitbelow splitright
 " Search
@@ -103,7 +125,7 @@ noremap <silent> <C-Left> :vertical resize +3<CR>
 noremap <silent> <C-Right> :vertical resize -3<CR>
 noremap <silent> <C-Up> :resize +3<CR>
 noremap <silent> <C-Down> :resize -3<CR>
-noremap <silent> <leader><SPACE> :FZF<CR>
+nnoremap <silent> <leader><SPACE> :FZF<CR>
 
 ""EMMET SETTINGS""""""""""""""""""""""""""""
 let g:user_emmet_leader_key=","
@@ -113,11 +135,13 @@ let g:user_emmet_settings = {
   	\ },
 	\}
 
+" Open a PDF in the system document viewer (Papers).
+command! -nargs=1 -complete=file PdfView call system('xdg-open ' . shellescape(fnamemodify(<q-args>, ':p')) . ' >/dev/null 2>&1 &')
+
 " ================================================================
 " FZF
 " ================================================================
 map <C-t> :FZF<CR> "FZF short cut set to space>space
-map <silent><leader><SPACE> :FZF<CR>
 let g:fzf_action = {
       \ 'ctrl-i': 'split',
       \ 'ctrl-t': 'tabedit',
@@ -161,6 +185,18 @@ set guioptions-=r  "remove right-hand scroll bar
 set guioptions-=L  "remove left-hand scroll bar
 
 """""""""""" COC CONFIGURATION""""""""""""""""""""
+let g:coc_global_extensions = [
+      \ 'coc-tsserver',
+      \ 'coc-html',
+      \ 'coc-css',
+      \ '@yaegassy/coc-tailwindcss3',
+      \ 'coc-sh',
+      \ '@yaegassy/coc-marksman',
+      \ 'coc-pyright',
+      \ '@yaegassy/coc-ruff',
+      \ 'coc-rust-analyzer',
+      \ ]
+
 "COC Navigate with tab
 inoremap <expr> <Tab> pumvisible() ? "\<C-n>" : "\<Tab>"
 inoremap <expr> <S-Tab> pumvisible() ? "\<C-p>" : "\<S-Tab>"
@@ -180,6 +216,3 @@ nmap <silent> gd <Plug>(coc-definition)
 nmap <silent> gy <Plug>(coc-type-definition)
 nmap <silent> gi <Plug>(coc-implementation)
 nmap <silent> gr <Plug>(coc-references)
-
-" Use K to show documentation in preview window.
-nnoremap <silent> K :call <SID>show_documentation()<CR>
