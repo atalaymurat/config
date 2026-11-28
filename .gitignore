@@ -20,6 +20,10 @@
 !.config/niri/custom.kdl
 !.config/yazi/
 !.config/yazi/yazi.toml
+!.config/yazi/plugins/
+.config/yazi/plugins/*
+!.config/yazi/plugins/autosession.yazi/
+!.config/yazi/plugins/autosession.yazi/main.lua
 
 # Niri helper commands
 !.local/
