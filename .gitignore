@@ -18,6 +18,8 @@
 !.config/awesome/**
 !.config/niri/
 !.config/niri/custom.kdl
+!.config/yazi/
+!.config/yazi/yazi.toml
 
 # Niri helper commands
 !.local/
